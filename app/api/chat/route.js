@@ -2,7 +2,7 @@ import { q } from '@/lib/db';
 import { handle, requireUser, requirePremium, HttpError } from '@/lib/auth';
 import { callClaude } from '@/lib/ai';
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export const GET = handle(async () => {
   const u = await requireUser();

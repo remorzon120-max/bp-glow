@@ -7,7 +7,7 @@ export async function api(path, { method = 'POST', body } = {}) {
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
     if (r.status === 401 && typeof window !== 'undefined') window.location.href = '/login';
-    const e = new Error(d.error || 'Something went wrong.');
+    const e = new Error(d.error || (r.status === 504 ? 'The AI took too long. Please try again.' : `Something went wrong (error ${r.status}). Please try again.`));
     Object.assign(e, { status: r.status, data: d });
     throw e;
   }

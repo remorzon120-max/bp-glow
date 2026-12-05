@@ -1,6 +1,6 @@
 import { handle, requirePremium, HttpError } from '@/lib/auth';
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 // AI hairstyle try-on via OpenAI image edits. Photo is sent to the provider
 // for this one edit and is not stored by BP Glow.

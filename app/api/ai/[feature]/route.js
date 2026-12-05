@@ -3,7 +3,7 @@ import { handle, requirePremium, HttpError } from '@/lib/auth';
 import { aiJSON } from '@/lib/ai';
 import { FEATURES } from '@/lib/features';
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 // POST /api/ai/{face|skin|fridge|grocery|fitness|plan}
 // Photos are analyzed in memory and never stored; only the text result is saved.
